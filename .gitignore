@@ -1,0 +1,13 @@
+# OS Files
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE/Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Skill files (not needed for web hosting)
+*.skill

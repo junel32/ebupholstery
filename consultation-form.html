@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request a Consultation — Antique Upholstery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #F5F0E8;
+    --cream-dark: #EBE4D6;
+    --walnut: #3E2B1C;
+    --walnut-light: #5C4033;
+    --brass: #B8944F;
+    --brass-light: #D4B06A;
+    --sage: #7A8B6F;
+    --sage-light: #94A685;
+    --ink: #2A2420;
+    --muted: #8C7E72;
+    --white: #FDFBF7;
+    --error: #A04030;
+    --radius: 4px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* Subtle texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%233E2B1C' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .header-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    color: var(--brass);
+  }
+
+  .header-ornament .line {
+    width: 60px;
+    height: 1px;
+    background: var(--brass);
+    opacity: 0.5;
+  }
+
+  .header-ornament svg {
+    width: 20px;
+    height: 20px;
+    opacity: 0.7;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 2.25rem;
+    color: var(--walnut);
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  /* Form */
+  .form-card {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: 8px;
+    padding: 40px 36px;
+    box-shadow: 0 1px 3px rgba(62, 43, 28, 0.06), 0 8px 24px rgba(62, 43, 28, 0.04);
+  }
+
+  .form-section {
+    margin-bottom: 32px;
+  }
+
+  .form-section:last-child {
+    margin-bottom: 0;
+  }
+
+  .section-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--walnut);
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+
+  .field {
+    margin-bottom: 20px;
+  }
+
+  .field:last-child {
+    margin-bottom: 0;
+  }
+
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--walnut-light);
+    margin-bottom: 6px;
+  }
+
+  label .required {
+    color: var(--error);
+    margin-left: 2px;
+  }
+
+  label .hint {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 0.8rem;
+    display: block;
+    margin-top: 2px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: var(--radius);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--brass);
+    box-shadow: 0 0 0 3px rgba(184, 148, 79, 0.12);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238C7E72' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+  }
+
+  /* Photo upload */
+  .upload-area {
+    border: 2px dashed var(--cream-dark);
+    border-radius: 8px;
+    padding: 32px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+  }
+
+  .upload-area:hover, .upload-area.dragover {
+    border-color: var(--brass);
+    background: rgba(184, 148, 79, 0.04);
+  }
+
+  .upload-area.has-files {
+    border-style: solid;
+    border-color: var(--sage);
+    background: rgba(122, 139, 111, 0.04);
+  }
+
+  .upload-area input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .upload-icon {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 12px;
+    color: var(--muted);
+  }
+
+  .upload-area.has-files .upload-icon { color: var(--sage); }
+
+  .upload-text {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .upload-text strong {
+    color: var(--brass);
+    font-weight: 500;
+  }
+
+  .upload-hint {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 6px;
+    opacity: 0.7;
+  }
+
+  .preview-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+    justify-content: center;
+  }
+
+  .preview-thumb {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--cream-dark);
+  }
+
+  .preview-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .preview-thumb .remove-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 20px;
+    height: 20px;
+    background: rgba(42, 36, 32, 0.7);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .preview-thumb:hover .remove-btn { opacity: 1; }
+
+  /* Style preference toggle */
+  .style-options {
+    display: flex;
+    gap: 10px;
+  }
+
+  .style-option {
+    flex: 1;
+    position: relative;
+  }
+
+  .style-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .style-option label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 12px;
+    border: 1px solid var(--cream-dark);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .style-option label .style-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+
+  .style-option input:checked + label {
+    border-color: var(--brass);
+    background: rgba(184, 148, 79, 0.06);
+    box-shadow: 0 0 0 2px rgba(184, 148, 79, 0.15);
+    color: var(--walnut);
+    font-weight: 500;
+  }
+
+  /* Row layout */
+  .field-row {
+    display: flex;
+    gap: 16px;
+  }
+
+  .field-row .field { flex: 1; }
+
+  /* Submit */
+  .submit-btn {
+    display: block;
+    width: 100%;
+    padding: 14px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--white);
+    background: var(--walnut);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 32px;
+    letter-spacing: 0.02em;
+  }
+
+  .submit-btn:hover { background: var(--walnut-light); }
+  .submit-btn:active { transform: scale(0.995); }
+
+  /* Success state */
+  .success-message {
+    display: none;
+    text-align: center;
+    padding: 48px 24px;
+  }
+
+  .success-message.show { display: block; }
+
+  .success-message .check {
+    width: 56px;
+    height: 56px;
+    background: var(--sage);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: #fff;
+  }
+
+  .success-message h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--walnut);
+    margin-bottom: 8px;
+  }
+
+  .success-message p {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  /* Footer note */
+  .footer-note {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    opacity: 0.6;
+  }
+
+  @media (max-width: 600px) {
+    .page-wrapper { padding: 32px 16px 60px; }
+    .form-card { padding: 28px 20px; }
+    h1 { font-size: 1.75rem; }
+    .field-row { flex-direction: column; gap: 0; }
+    .style-options { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <div class="header">
+    <div class="header-ornament">
+      <span class="line"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 2L15 8.5L22 9.5L17 14.5L18 21.5L12 18L6 21.5L7 14.5L2 9.5L9 8.5L12 2Z"/>
+      </svg>
+      <span class="line"></span>
+    </div>
+    <h1>Request a Consultation</h1>
+    <p class="subtitle">Tell us about your piece and we'll get back to you with an assessment and next steps.</p>
+  </div>
+
+  <div class="form-card">
+    <form id="leadForm" novalidate>
+
+      <!-- Contact -->
+      <div class="form-section">
+        <div class="section-label">Your Information</div>
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Name <span class="required">*</span></label>
+            <input type="text" id="name" name="name" required placeholder="Your name" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="contact">Email or Phone <span class="required">*</span></label>
+            <input type="email" id="contact" name="contact" required placeholder="How should we reach you?" autocomplete="email">
+          </div>
+        </div>
+        <div class="field">
+          <label for="referral">How did you find us?</label>
+          <select id="referral" name="referral">
+            <option value="">Select one...</option>
+            <option value="search">Online search</option>
+            <option value="referral">Friend or family referral</option>
+            <option value="social">Social media</option>
+            <option value="repeat">I'm a returning customer</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- The Piece -->
+      <div class="form-section">
+        <div class="section-label">About the Piece</div>
+
+        <div class="field">
+          <label>
+            Photos of your piece <span class="required">*</span>
+            <span class="hint">Multiple angles help — front, back, and any areas of concern</span>
+          </label>
+          <div class="upload-area" id="uploadArea">
+            <input type="file" id="photos" name="photos" accept="image/*" multiple>
+            <div class="upload-icon">
+              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="6" width="32" height="28" rx="3"/>
+                <circle cx="14" cy="17" r="4"/>
+                <path d="M36 28L27 19L16 30"/>
+                <path d="M22 24L18 20L4 34"/>
+              </svg>
+            </div>
+            <div class="upload-text"><strong>Click to upload</strong> or drag photos here</div>
+            <div class="upload-hint">JPG, PNG, or HEIC — up to 10 MB each</div>
+            <div class="preview-grid" id="previewGrid"></div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="piece_type">Type of Piece</label>
+            <select id="piece_type" name="piece_type">
+              <option value="">Select...</option>
+              <option value="chair">Chair</option>
+              <option value="sofa">Sofa / Settee</option>
+              <option value="ottoman">Ottoman / Footstool</option>
+              <option value="chaise">Chaise Lounge</option>
+              <option value="dining_set">Dining Chair(s)</option>
+              <option value="bench">Bench / Banquette</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="era">Approximate Era
+              <span class="hint">If known</span>
+            </label>
+            <input type="text" id="era" name="era" placeholder="e.g., Victorian, 1920s, not sure">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="history">
+            Tell us about this piece
+            <span class="hint">History, sentimental value, known issues, anything we should know</span>
+          </label>
+          <textarea id="history" name="history" placeholder="e.g., This was my great-grandmother's parlor chair. The springs feel loose and there's a tear on the left arm..."></textarea>
+        </div>
+      </div>
+
+      <!-- Vision -->
+      <div class="form-section">
+        <div class="section-label">Your Vision</div>
+
+        <div class="field">
+          <label>What look are you going for?</label>
+          <div class="style-options">
+            <div class="style-option">
+              <input type="radio" id="style_original" name="style_pref" value="original">
+              <label for="style_original">
+                <span class="style-icon">🏛</span>
+                Preserve the Original
+                <span class="hint" style="margin-top:2px">Period-correct materials &amp; techniques</span>
+              </label>
+            </div>
+            <div class="style-option">
+              <input type="radio" id="style_modern" name="style_pref" value="modern">
+              <label for="style_modern">
+                <span class="style-icon">✨</span>
+                Give It New Life
+                <span class="hint" style="margin-top:2px">Contemporary fabric on classic bones</span>
+              </label>
+            </div>
+            <div class="style-option">
+              <input type="radio" id="style_unsure" name="style_pref" value="unsure">
+              <label for="style_unsure">
+                <span class="style-icon">💬</span>
+                Not Sure Yet
+                <span class="hint" style="margin-top:2px">I'd love your guidance</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="additional">Anything else?
+            <span class="hint">Timeline, budget range, fabric ideas, questions for us</span>
+          </label>
+          <textarea id="additional" name="additional" rows="3" placeholder="e.g., I'd like it done before the holidays if possible. Open to fabric suggestions."></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">Send Consultation Request</button>
+    </form>
+
+    <div class="success-message" id="successMsg">
+      <div class="check">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6L9 17L4 12"/>
+        </svg>
+      </div>
+      <h2>We've Got It</h2>
+      <p>Thanks for reaching out! We'll review your piece and get back to you within 1–2 business days.</p>
+    </div>
+  </div>
+
+  <p class="footer-note">We respond to every inquiry personally.</p>
+</div>
+
+<script>
+  // Photo upload & preview
+  const uploadArea = document.getElementById('uploadArea');
+  const fileInput = document.getElementById('photos');
+  const previewGrid = document.getElementById('previewGrid');
+  let selectedFiles = [];
+
+  uploadArea.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadArea.classList.add('dragover');
+  });
+
+  uploadArea.addEventListener('dragleave', () => {
+    uploadArea.classList.remove('dragover');
+  });
+
+  uploadArea.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadArea.classList.remove('dragover');
+    addFiles(e.dataTransfer.files);
+  });
+
+  fileInput.addEventListener('change', (e) => {
+    addFiles(e.target.files);
+  });
+
+  function addFiles(files) {
+    for (const file of files) {
+      if (file.type.startsWith('image/') && selectedFiles.length < 8) {
+        selectedFiles.push(file);
+      }
+    }
+    renderPreviews();
+  }
+
+  function renderPreviews() {
+    previewGrid.innerHTML = '';
+    uploadArea.classList.toggle('has-files', selectedFiles.length > 0);
+
+    selectedFiles.forEach((file, i) => {
+      const thumb = document.createElement('div');
+      thumb.className = 'preview-thumb';
+
+      const img = document.createElement('img');
+      img.src = URL.createObjectURL(file);
+      img.alt = file.name;
+
+      const btn = document.createElement('button');
+      btn.className = 'remove-btn';
+      btn.type = 'button';
+      btn.textContent = '×';
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        selectedFiles.splice(i, 1);
+        renderPreviews();
+      };
+
+      thumb.appendChild(img);
+      thumb.appendChild(btn);
+      previewGrid.appendChild(thumb);
+    });
+  }
+
+  // Form submission
+  document.getElementById('leadForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    // Basic validation
+    const name = document.getElementById('name').value.trim();
+    const contact = document.getElementById('contact').value.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRegex = /^[\d\s\-().+]{10,}$/;
+
+    if (!name) {
+      alert('Please enter your name.');
+      return;
+    }
+    
+    if (!contact || (!emailRegex.test(contact) && !phoneRegex.test(contact))) {
+      alert('Please enter a valid email address or phone number.');
+      return;
+    }
+
+    if (selectedFiles.length === 0) {
+      alert('Please upload at least one photo of your piece.');
+      return;
+    }
+
+    // -----------------------------------------------------------
+    // INTEGRATION POINT
+    // Replace this section with your form handler.
+    //
+    // To collect the data as FormData (for sending to a backend):
+    //
+    //   const formData = new FormData(e.target);
+    //   selectedFiles.forEach(f => formData.append('photos', f));
+    //   fetch('/your-endpoint', { method: 'POST', body: formData });
+    //
+    // Or use a service like Formspree, Netlify Forms, etc.
+    // -----------------------------------------------------------
+
+    console.log('Lead submitted:', {
+      name,
+      contact,
+      referral: document.getElementById('referral').value,
+      piece_type: document.getElementById('piece_type').value,
+      era: document.getElementById('era').value,
+      history: document.getElementById('history').value,
+      style_pref: document.querySelector('input[name="style_pref"]:checked')?.value || '',
+      additional: document.getElementById('additional').value,
+      photos: selectedFiles.map(f => f.name)
+    });
+
+    // Show success
+    document.getElementById('leadForm').style.display = 'none';
+    document.getElementById('successMsg').classList.add('show');
+    const successMsg = document.getElementById('successMsg');
+    successMsg.setAttribute('role', 'alert');
+    successMsg.focus();
+    if (successMsg.scrollIntoView) {
+      successMsg.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+</script>
+
+</body>
+</html>
